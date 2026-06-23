@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    profiles:
+      include: secret # application-secret.yml의 내용을 함께 읽어오라는 명령어
+  jpa:
+    hibernate:
+      ddl-auto: create
+    properties:
+      hibernate:
+        show_sql: true
+        format_sql: true
+
+#    database-platform:

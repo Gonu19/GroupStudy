@@ -1,0 +1,31 @@
+package com.example.StudyGroup.domain;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Entity
+@Table(name = "study_group") // 테이블 명 설정
+@Getter
+@Setter
+@NoArgsConstructor
+public class StudyGroup {
+
+    @Id
+    @GeneratedValue
+    @Column(name = "group_id")
+    private Long id;
+
+    @Column(nullable = false, name = "group_name")
+    private String groupName;
+
+    @ManyToOne(fetch = FetchType.LAZY)  //하나의 유저가 여러개의 그풉 참여가능, 지연로딩
+    @JoinColumn(name = "master_id")
+    private User masterID;
+
+    public StudyGroup(String groupName, User masterID) {
+        this.groupName = groupName;
+        this.masterID = masterID;
+    }//db 내부키인 id를 제외한 나머지 속성만 초기화(캡슐화 목적)
+}
